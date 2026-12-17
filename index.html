@@ -151,6 +151,31 @@
   .anima .leque .iphone:nth-child(4){animation-delay:.36s}
   @keyframes chega{from{opacity:0;translate:0 140px}}
 
+  /* camadas próprias para o que se move na rolagem: o navegador só desliza, sem redesenhar sombra e gradiente a cada quadro */
+  .anima .leque .iphone,.anima .telas .celular{will-change:transform,translate}
+
+  /* onde o navegador permite, a rolagem conduz as animações direto no CSS (fora do JavaScript):
+     ficam presas ao dedo no celular, sem o atraso de esperar o evento de rolagem */
+  @supports (animation-timeline: scroll()) {
+    .progresso{animation:barra linear both;animation-timeline:scroll(root)}
+    @keyframes barra{to{transform:scaleX(1)}}
+
+    .anima .leque .iphone{animation-duration:1.1s,auto;animation-timing-function:var(--suave-saida),linear;animation-fill-mode:backwards,both;animation-timeline:auto,scroll(root);animation-range:normal,0 600px}
+    .anima .leque .iphone:nth-child(1){animation-name:chega,abre1;animation-delay:0s,0s}
+    .anima .leque .iphone:nth-child(2){animation-name:chega,abre2;animation-delay:.12s,0s}
+    .anima .leque .iphone:nth-child(3){animation-name:chega,abre3;animation-delay:.24s,0s}
+    .anima .leque .iphone:nth-child(4){animation-name:chega,abre4;animation-delay:.36s,0s}
+    @keyframes abre1{from{transform:rotate(-9deg)}to{transform:translate(-36px,-30px) rotate(-15deg)}}
+    @keyframes abre2{from{transform:rotate(-3deg)}to{transform:translate(-12px,-90px) rotate(-5deg)}}
+    @keyframes abre3{from{transform:rotate(4deg)}to{transform:translate(12px,-60px) rotate(6deg)}}
+    @keyframes abre4{from{transform:rotate(10deg)}to{transform:translate(36px,-120px) rotate(16deg)}}
+
+    /* celular de cada projeto sobe mais rápido que o computador ao passar pela tela */
+    .anima .telas{view-timeline:--telas}
+    .anima .telas .celular{animation:paralaxe linear both;animation-timeline:--telas;animation-range:cover}
+    @keyframes paralaxe{from{translate:0 90px}to{translate:0 -90px}}
+  }
+
   :focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
 
@@ -161,6 +186,10 @@
     .projeto:nth-of-type(even) .telas{order:0}
     .cabeca{flex-direction:column;align-items:start;margin-bottom:32px}
     .canais{grid-template-columns:1fr}
+  }
+  /* no toque, o desfoque atrás do topo é recalculado a cada quadro da rolagem e trava o celular: usa fundo opaco */
+  @media (hover:none),(max-width:640px){
+    header{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--papel)}
   }
   @media (max-width:640px){
     body{font-size:16px}
@@ -203,10 +232,10 @@
       </div>
     </div>
     <div class="leque" aria-hidden="true">
-      <div class="iphone"><div class="tela" style="--fundo:#121210"><img src="img/raiomobilidade-celular.webp" alt="" width="720" height="1558"></div></div>
-      <div class="iphone"><div class="tela" style="--fundo:#1d140c"><img src="img/quiosque-da-eli-celular.webp" alt="" width="720" height="1558"></div></div>
-      <div class="iphone"><div class="tela" style="--fundo:#101010"><img src="img/guiados-pelo-espirito-celular.webp" alt="" width="720" height="1558"></div></div>
-      <div class="iphone"><div class="tela" style="--fundo:#0b0f14"><img src="img/arthurtapxure-celular.webp" alt="" width="720" height="1558"></div></div>
+      <div class="iphone"><div class="tela" style="--fundo:#121210"><img decoding="async" src="img/raiomobilidade-celular.webp" alt="" width="720" height="1558"></div></div>
+      <div class="iphone"><div class="tela" style="--fundo:#1d140c"><img decoding="async" src="img/quiosque-da-eli-celular.webp" alt="" width="720" height="1558"></div></div>
+      <div class="iphone"><div class="tela" style="--fundo:#101010"><img decoding="async" src="img/guiados-pelo-espirito-celular.webp" alt="" width="720" height="1558"></div></div>
+      <div class="iphone"><div class="tela" style="--fundo:#0b0f14"><img decoding="async" src="img/arthurtapxure-celular.webp" alt="" width="720" height="1558"></div></div>
     </div>
   </section>
 
@@ -228,9 +257,9 @@
       <a class="telas" href="https://www.raiomobilidade.com/" target="_blank" rel="noopener" aria-label="Abrir o site da Raio Mobilidade Elétrica">
         <div class="navegador">
           <div class="barra"><i></i><i></i><i></i><small>www.raiomobilidade.com</small></div>
-          <img src="img/raiomobilidade.webp" alt="Página inicial da Raio Mobilidade Elétrica no computador" width="1440" height="900" loading="lazy">
+          <img decoding="async" src="img/raiomobilidade.webp" alt="Página inicial da Raio Mobilidade Elétrica no computador" width="1440" height="900" loading="lazy">
         </div>
-        <div class="celular iphone"><div class="tela" style="--fundo:#121210"><img src="img/raiomobilidade-celular.webp" alt="" width="720" height="1558" loading="lazy"></div></div>
+        <div class="celular iphone"><div class="tela" style="--fundo:#121210"><img decoding="async" src="img/raiomobilidade-celular.webp" alt="" width="720" height="1558" loading="lazy"></div></div>
       </a>
       <div class="texto">
         <span class="numero">01</span>
@@ -246,9 +275,9 @@
       <a class="telas" href="https://quiosque-da-eli.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site do Quiosque da Eli">
         <div class="navegador">
           <div class="barra"><i></i><i></i><i></i><small>quiosque-da-eli.vercel.app</small></div>
-          <img src="img/quiosque-da-eli.webp" alt="Página inicial do Quiosque da Eli no computador" width="1440" height="900" loading="lazy">
+          <img decoding="async" src="img/quiosque-da-eli.webp" alt="Página inicial do Quiosque da Eli no computador" width="1440" height="900" loading="lazy">
         </div>
-        <div class="celular iphone"><div class="tela" style="--fundo:#1d140c"><img src="img/quiosque-da-eli-celular.webp" alt="" width="720" height="1558" loading="lazy"></div></div>
+        <div class="celular iphone"><div class="tela" style="--fundo:#1d140c"><img decoding="async" src="img/quiosque-da-eli-celular.webp" alt="" width="720" height="1558" loading="lazy"></div></div>
       </a>
       <div class="texto">
         <span class="numero">02</span>
@@ -264,9 +293,9 @@
       <a class="telas" href="https://guiados-pelo-espirito.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir a landing page do Guiados pelo Espírito">
         <div class="navegador">
           <div class="barra"><i></i><i></i><i></i><small>guiados-pelo-espirito.vercel.app</small></div>
-          <img src="img/guiados-pelo-espirito.webp" alt="Página inicial do Guiados pelo Espírito no computador" width="1440" height="900" loading="lazy">
+          <img decoding="async" src="img/guiados-pelo-espirito.webp" alt="Página inicial do Guiados pelo Espírito no computador" width="1440" height="900" loading="lazy">
         </div>
-        <div class="celular iphone"><div class="tela" style="--fundo:#101010"><img src="img/guiados-pelo-espirito-celular.webp" alt="" width="720" height="1558" loading="lazy"></div></div>
+        <div class="celular iphone"><div class="tela" style="--fundo:#101010"><img decoding="async" src="img/guiados-pelo-espirito-celular.webp" alt="" width="720" height="1558" loading="lazy"></div></div>
       </a>
       <div class="texto">
         <span class="numero">03</span>
@@ -282,9 +311,9 @@
       <a class="telas" href="https://arthurtapxure.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site Arthur Tapxure, The Journey">
         <div class="navegador">
           <div class="barra"><i></i><i></i><i></i><small>arthurtapxure.vercel.app</small></div>
-          <img src="img/arthurtapxure.webp" alt="Página inicial do site de atleta de Arthur Tapxure no computador" width="1440" height="900" loading="lazy">
+          <img decoding="async" src="img/arthurtapxure.webp" alt="Página inicial do site de atleta de Arthur Tapxure no computador" width="1440" height="900" loading="lazy">
         </div>
-        <div class="celular iphone"><div class="tela" style="--fundo:#0b0f14"><img src="img/arthurtapxure-celular.webp" alt="" width="720" height="1558" loading="lazy"></div></div>
+        <div class="celular iphone"><div class="tela" style="--fundo:#0b0f14"><img decoding="async" src="img/arthurtapxure-celular.webp" alt="" width="720" height="1558" loading="lazy"></div></div>
       </a>
       <div class="texto">
         <span class="numero">04</span>
@@ -366,26 +395,31 @@
   }
 
   // efeitos que acompanham a rolagem
+  // com animação guiada pela rolagem no CSS, o JavaScript só cuida da linha do topo
+  const cssRolagem = CSS.supports('animation-timeline: scroll()');
   const leque = document.querySelector('.leque');
   const celulares = [...document.querySelectorAll('.telas .celular')];
-  let pedido = false;
+  let pedido = false, rolou = null;
 
   function quadro() {
     pedido = false;
-    const y = scrollY, vh = innerHeight;
-    topo.classList.toggle('rolou', y > 10);
+    const y = scrollY;
+    if ((y > 10) !== rolou) topo.classList.toggle('rolou', rolou = y > 10);
+    if (cssRolagem) return;
+
+    // primeiro todas as leituras, depois todas as escritas: evita recalcular o layout no meio do quadro
+    const vh = innerHeight;
     const total = document.documentElement.scrollHeight - vh;
+    const desvios = anima ? celulares.map(c => {
+      const r = c.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return null;
+      return (r.top + r.height / 2 - vh / 2) / vh; // -1 (acima) a 1 (abaixo)
+    }) : [];
+
     progresso.style.transform = `scaleX(${total > 0 ? Math.min(y / total, 1) : 0})`;
     if (!anima) return;
-
     leque.style.setProperty('--abre', Math.min(y / 600, 1).toFixed(3));
-
-    celulares.forEach(c => {
-      const r = c.parentElement.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      const desvio = (r.top + r.height / 2 - vh / 2) / vh; // -1 (acima) a 1 (abaixo)
-      c.style.translate = `0 ${(desvio * 70).toFixed(1)}px`;
-    });
+    desvios.forEach((d, i) => { if (d !== null) celulares[i].style.translate = `0 ${(d * 70).toFixed(1)}px`; });
   }
   if (anima && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const imas = [...document.querySelectorAll('.botao')].map(b => {
