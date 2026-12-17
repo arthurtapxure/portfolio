@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arthur Tapxure · Sites</title>
+<meta name="description" content="Portfólio de Arthur Tapxure: landing pages e sites para negócios, projetos e pessoas de Paranavaí (PR) e região. Veja os trabalhos no ar.">
+<meta name="theme-color" content="#f2efe8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arthur Tapxure · Sites">
+<meta property="og:description" content="Landing pages e sites que já estão no ar. Clique e veja funcionando.">
+<meta property="og:url" content="https://aarttapx.github.io/portfolio/">
+<meta property="og:image" content="https://aarttapx.github.io/portfolio/img/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  // animações só quando o JS roda e a pessoa não pediu movimento reduzido
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anima');
+</script>
+<style>
+  :root{
+    --papel:#f2efe8; --papel-2:#e8e3d8; --tinta:#141310; --suave:#5f5a50; --linha:#d6cfc1;
+    --azul:#2a5bff;
+    --raio:28px; --max:1240px;
+    --suave-saida:cubic-bezier(.2,.75,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--papel);color:var(--tinta);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .display{font-family:Archivo,Inter,sans-serif;font-stretch:72%;font-weight:850;letter-spacing:-.01em;line-height:.92;text-transform:uppercase}
+  .rotulo{font:600 12px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--suave)}
+
+  /* topo */
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--papel) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.rolou{border-color:var(--linha)}
+  .progresso{position:absolute;left:0;bottom:-1px;width:100%;height:2px;background:var(--azul);transform:scaleX(0);transform-origin:left}
+  .topo{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600}
+  .marca b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--tinta);color:var(--papel);font:900 14px/1 Archivo,sans-serif;font-stretch:80%;letter-spacing:.02em}
+  nav{display:flex;align-items:center;gap:28px}
+  nav a{text-decoration:none;font-size:15px;color:var(--suave);transition:color .2s}
+  nav a:hover{color:var(--tinta)}
+  .botao{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:var(--tinta);color:var(--papel)!important;text-decoration:none;font-weight:600;font-size:15px;transition:background .2s,color .2s,box-shadow .2s,translate .7s cubic-bezier(.3,1.8,.4,1)}
+  .botao:hover{background:var(--azul)}
+  .botao.destaque{background:var(--azul);color:#fff!important;box-shadow:0 12px 28px -12px rgba(42,91,255,.85)}
+  .botao.destaque:hover{background:var(--tinta);box-shadow:0 12px 28px -14px rgba(20,19,16,.6)}
+  /* botões magnéticos: o botão (e, um pouco mais, o texto dentro dele) é puxado na direção do cursor */
+  .botao .mag{display:inline-flex;align-items:center;gap:10px;transition:translate .7s cubic-bezier(.3,1.8,.4,1)}
+  .botao.atraido,.botao.atraido .mag{transition-property:background,color,box-shadow,translate;transition-duration:.2s,.2s,.2s,.2s;transition-timing-function:ease-out}
+  .botao.claro{background:transparent;color:var(--tinta)!important;box-shadow:inset 0 0 0 1.5px var(--tinta)}
+  .botao.claro:hover{background:var(--tinta);color:var(--papel)!important}
+  .botao svg{width:18px;height:18px;flex:none}
+  .topo .botao{padding:11px 18px}
+  .topo .botao svg{width:16px;height:16px}
+
+  /* abertura */
+  .abertura{padding:72px 0 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .abertura h1{font-size:clamp(44px,6.4vw,92px);margin:22px 0 28px}
+  .abertura h1 em,.contato h2 em{font-style:normal;color:var(--azul)}
+  .abertura p.intro{font-size:20px;max-width:30ch;color:var(--suave)}
+  .abertura .acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+  .leque{position:relative;height:640px;--abre:0}
+  .leque .iphone{position:absolute;width:37%}
+  /* --abre vai de 0 a 1 conforme a rolagem: as telas se abrem e sobem em velocidades diferentes */
+  .leque .iphone:nth-child(1){left:2%;top:70px;transform:translate(calc(-36px*var(--abre)),calc(-30px*var(--abre))) rotate(calc(-9deg - 6deg*var(--abre)))}
+  .leque .iphone:nth-child(2){left:22%;top:20px;transform:translate(calc(-12px*var(--abre)),calc(-90px*var(--abre))) rotate(calc(-3deg - 2deg*var(--abre)))}
+  .leque .iphone:nth-child(3){left:42%;top:40px;transform:translate(calc(12px*var(--abre)),calc(-60px*var(--abre))) rotate(calc(4deg + 2deg*var(--abre)))}
+  .leque .iphone:nth-child(4){left:60%;top:100px;transform:translate(calc(36px*var(--abre)),calc(-120px*var(--abre))) rotate(calc(10deg + 6deg*var(--abre)))}
+
+  /* aparelho no formato do iPhone 15 Pro (tela 393x852 pt), desenhado em CSS */
+  .iphone{container-type:inline-size;padding:1.3%;border-radius:17% / 7.85%;background:linear-gradient(140deg,#7f7b74 0%,#d6d2ca 18%,#9a968e 40%,#cfcbc3 62%,#8a8780 82%,#bdb9b1 100%);box-shadow:0 34px 60px -22px rgba(20,19,16,.55),0 0 0 .5px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(255,255,255,.6)}
+  .iphone::before,.iphone::after{content:"";position:absolute;width:.9cqw;border-radius:.6cqw}
+  .iphone::before{left:-.7cqw;top:21cqw;height:43cqw;background:linear-gradient(to bottom,#8a8680 0 17.4%,transparent 17.4% 27.9%,#8a8680 27.9% 60.5%,transparent 60.5% 67.4%,#8a8680 67.4% 100%)}
+  .iphone::after{right:-.7cqw;top:37cqw;height:22cqw;background:#8a8680}
+  .tela{position:relative;border:3.1cqw solid #050505;border-radius:15.4cqw;overflow:hidden;background:var(--fundo,#111)}
+  .tela::before{content:"";display:block;aspect-ratio:393/54;background:url(img/barra-status.svg) center/100% 100% no-repeat}
+  .tela img{display:block;width:100%;aspect-ratio:393/798;object-fit:cover;object-position:top}
+  .tela::after{content:"";position:absolute;left:50%;bottom:1.6cqw;width:36%;height:1.3cqw;border-radius:1cqw;background:rgba(255,255,255,.75);transform:translateX(-50%)}
+
+  .faixa{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);margin-top:40px}
+  .faixa .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;padding-top:22px;padding-bottom:22px}
+  .faixa span{font-size:15px;color:var(--suave)}
+  .faixa strong{color:var(--tinta);font-weight:600}
+
+  /* trabalhos */
+  .trabalhos{padding:120px 0 40px}
+  .cabeca{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:72px}
+  .cabeca h2{font-size:clamp(44px,6vw,88px)}
+  .cabeca p{max-width:34ch;color:var(--suave)}
+  .projeto{display:grid;grid-template-columns:1.35fr 1fr;gap:64px;align-items:center;padding:56px 0 96px}
+  .projeto + .projeto{border-top:1px solid var(--linha)}
+  .projeto:nth-of-type(even) .telas{order:2}
+  .telas{position:relative;display:block;text-decoration:none;padding:0 0 48px}
+  .navegador{border-radius:16px;overflow:hidden;background:var(--tinta);box-shadow:0 40px 80px -30px rgba(20,19,16,.5);transition:transform .45s var(--suave-saida)}
+  .navegador .barra{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px}
+  .navegador .barra i{width:10px;height:10px;border-radius:50%;background:#3b3934}
+  .navegador .barra small{margin-left:14px;flex:1;max-width:60%;padding:4px 12px;border-radius:7px;background:#25241f;color:#a8a294;font:500 12px/1.2 Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .navegador img{aspect-ratio:1440/900;width:100%;object-fit:cover;object-position:top}
+  .celular{position:absolute;right:-18px;bottom:0;width:24%;transition:transform .45s var(--suave-saida)}
+  .projeto:nth-of-type(even) .celular{right:auto;left:-18px}
+  .telas:hover .navegador{transform:translateY(-6px)}
+  .telas:hover .celular{transform:translateY(-14px) rotate(-2deg)}
+  .numero{font:800 15px/1 Archivo,sans-serif;font-stretch:80%;color:var(--azul);letter-spacing:.06em}
+  .projeto h3{font-size:clamp(40px,4.6vw,64px);margin:14px 0 10px}
+  .projeto .tipo{font-weight:600;margin-bottom:18px}
+  .projeto p.desc{color:var(--suave);max-width:42ch}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 30px;list-style:none}
+  .tags li{padding:7px 13px;border-radius:999px;background:var(--papel-2);font-size:13px;font-weight:500}
+  .ver{display:inline-flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--tinta);padding-bottom:4px;transition:color .2s,border-color .2s,gap .2s}
+  .ver:hover{color:var(--azul);border-color:var(--azul);gap:14px}
+  .ver small{font-weight:500;color:var(--suave)}
+
+  /* contato */
+  .contato{background:var(--tinta);color:var(--papel);border-radius:var(--raio) var(--raio) 0 0;margin-top:60px;padding:110px 0 40px}
+  .contato h2{font-size:clamp(52px,9vw,140px)}
+  .contato p.intro{font-size:20px;color:#b9b3a6;max-width:36ch;margin:28px 0 48px}
+  .canais{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .canal{display:flex;flex-direction:column;gap:42px;padding:26px;border-radius:20px;background:#1f1e1a;text-decoration:none;transition:background .25s}
+  .canal:hover{background:var(--azul)}
+  .canal .rotulo{color:#a8a294}
+  .canal:hover .rotulo{color:#dfe6ff}
+  .canal strong{font-size:clamp(19px,1.8vw,24px);font-weight:600;display:flex;justify-content:space-between;align-items:end;gap:12px;word-break:break-word}
+  .canal svg{width:22px;height:22px;flex:none;transition:transform .25s}
+  .canal:hover svg{transform:translate(3px,-3px)}
+  footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:100px;padding-top:28px;border-top:1px solid #2e2c27;font-size:14px;color:#8c8678}
+
+  /* ---------- animações de rolagem (só com .anima) ---------- */
+  /* blocos que sobem */
+  .anima .surge{opacity:0;transform:translateY(34px);transition:opacity .8s ease var(--d,0ms),transform .9s var(--suave-saida) var(--d,0ms)}
+  .anima .surge.visivel{opacity:1;transform:none}
+  /* telas dos projetos: entram com leve zoom, o celular chega depois */
+  .anima .telas{opacity:0;transform:translateY(60px) scale(.94);transition:opacity .9s ease,transform 1.1s var(--suave-saida)}
+  .anima .telas.visivel{opacity:1;transform:none}
+  .anima .telas .celular{opacity:0;scale:.82;transition:transform .45s var(--suave-saida),opacity .7s ease .4s,scale 1s var(--suave-saida) .4s}
+  .anima .telas.visivel .celular{opacity:1;scale:1}
+  /* títulos que sobem palavra por palavra, de dentro de uma máscara */
+  .anima .palavra{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em 0 .12em;margin:-.06em 0 -.12em}
+  .anima .palavra>span{display:inline-block;transform:translateY(115%);transition:transform 1s var(--suave-saida)}
+  .anima .visivel .palavra>span{transform:none}
+  /* telas da abertura chegam de baixo, uma depois da outra */
+  .anima .leque .iphone{animation:chega 1.1s var(--suave-saida) backwards}
+  .anima .leque .iphone:nth-child(2){animation-delay:.12s}
+  .anima .leque .iphone:nth-child(3){animation-delay:.24s}
+  .anima .leque .iphone:nth-child(4){animation-delay:.36s}
+  @keyframes chega{from{opacity:0;translate:0 140px}}
+
+  :focus-visible{outline:3px solid var(--azul);outline-offset:3px;border-radius:6px}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+
+  @media (max-width:960px){
+    .abertura{grid-template-columns:1fr;padding-top:40px}
+    .leque{height:auto;aspect-ratio:1/1.1;max-width:560px;width:100%}
+    .projeto,.projeto:nth-of-type(even){grid-template-columns:1fr;gap:40px;padding:40px 0 72px}
+    .projeto:nth-of-type(even) .telas{order:0}
+    .cabeca{flex-direction:column;align-items:start;margin-bottom:32px}
+    .canais{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:0 20px}
+    nav a:not(.botao){display:none}
+    .marca span{display:none}
+    .abertura p.intro{font-size:18px}
+    .abertura .acoes .botao{flex:1 1 100%;justify-content:center}
+    .celular{right:-6px;width:28%}
+    .projeto:nth-of-type(even) .celular{left:-6px}
+    .trabalhos{padding-top:80px}
+    .contato{padding-top:80px}
+    .canal{gap:28px}
+  }
+</style>
+</head>
+<body>
+
+<header id="topo">
+  <div class="wrap topo">
+    <a class="marca" href="#" aria-label="Arthur Tapxure, voltar ao início"><b>AT</b><span>Arthur Tapxure</span></a>
+    <nav aria-label="Principal">
+      <a href="#trabalhos">Trabalhos</a>
+      <a class="botao destaque" href="#contato">Fale comigo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </nav>
+  </div>
+  <div class="progresso" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="wrap abertura">
+    <div>
+      <p class="rotulo surge">Sites e landing pages · Paranavaí, PR</p>
+      <h1 class="display" data-palavras>Faço sites que dá <em>orgulho</em> de mandar o link.</h1>
+      <p class="intro surge" style="--d:350ms">Landing pages e sites para negócios, projetos e pessoas. Os trabalhos abaixo estão no ar: é só clicar e ver funcionando.</p>
+      <div class="acoes surge" style="--d:500ms">
+        <a class="botao" href="#trabalhos">Ver trabalhos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+        <a class="botao claro" href="mailto:arthur.tapxure@toia.solutions?subject=Quero%20um%20site">Mandar um e-mail</a>
+      </div>
+    </div>
+    <div class="leque" aria-hidden="true">
+      <div class="iphone"><div class="tela" style="--fundo:#121210"><img src="img/raiomobilidade-celular.webp" alt="" width="720" height="1558"></div></div>
+      <div class="iphone"><div class="tela" style="--fundo:#1d140c"><img src="img/quiosque-da-eli-celular.webp" alt="" width="720" height="1558"></div></div>
+      <div class="iphone"><div class="tela" style="--fundo:#101010"><img src="img/guiados-pelo-espirito-celular.webp" alt="" width="720" height="1558"></div></div>
+      <div class="iphone"><div class="tela" style="--fundo:#0b0f14"><img src="img/arthurtapxure-celular.webp" alt="" width="720" height="1558"></div></div>
+    </div>
+  </section>
+
+  <div class="faixa">
+    <div class="wrap">
+      <span class="surge"><strong>4 sites</strong> no ar</span>
+      <span class="surge" style="--d:120ms">Feitos para <strong>celular e computador</strong></span>
+      <span class="surge" style="--d:240ms">Cada um com <strong>identidade própria</strong></span>
+    </div>
+  </div>
+
+  <section class="wrap trabalhos" id="trabalhos">
+    <div class="cabeca">
+      <h2 class="display" data-palavras>Trabalhos</h2>
+      <p class="surge" style="--d:200ms">Uma loja, um quiosque, um aplicativo e um atleta. Cada um com a sua cara.</p>
+    </div>
+
+    <article class="projeto">
+      <a class="telas" href="https://www.raiomobilidade.com/" target="_blank" rel="noopener" aria-label="Abrir o site da Raio Mobilidade Elétrica">
+        <div class="navegador">
+          <div class="barra"><i></i><i></i><i></i><small>www.raiomobilidade.com</small></div>
+          <img src="img/raiomobilidade.webp" alt="Página inicial da Raio Mobilidade Elétrica no computador" width="1440" height="900" loading="lazy">
+        </div>
+        <div class="celular iphone"><div class="tela" style="--fundo:#121210"><img src="img/raiomobilidade-celular.webp" alt="" width="720" height="1558" loading="lazy"></div></div>
+      </a>
+      <div class="texto">
+        <span class="numero">01</span>
+        <h3 class="display">Raio Mobilidade Elétrica</h3>
+        <p class="tipo">Loja e oficina · Paranavaí e região</p>
+        <p class="desc">Site da loja de triciclos, scooters, motos e bikes elétricas. Mostra os modelos, a oficina especializada, peças e eventos, e leva o cliente direto para o WhatsApp de cada vendedora.</p>
+        <ul class="tags"><li>Site completo</li><li>Catálogo de modelos</li><li>WhatsApp por atendente</li></ul>
+        <a class="ver" href="https://www.raiomobilidade.com/" target="_blank" rel="noopener">Ver site <small>www.raiomobilidade.com</small> ↗</a>
+      </div>
+    </article>
+
+    <article class="projeto">
+      <a class="telas" href="https://quiosque-da-eli.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site do Quiosque da Eli">
+        <div class="navegador">
+          <div class="barra"><i></i><i></i><i></i><small>quiosque-da-eli.vercel.app</small></div>
+          <img src="img/quiosque-da-eli.webp" alt="Página inicial do Quiosque da Eli no computador" width="1440" height="900" loading="lazy">
+        </div>
+        <div class="celular iphone"><div class="tela" style="--fundo:#1d140c"><img src="img/quiosque-da-eli-celular.webp" alt="" width="720" height="1558" loading="lazy"></div></div>
+      </a>
+      <div class="texto">
+        <span class="numero">02</span>
+        <h3 class="display">Quiosque da Eli</h3>
+        <p class="tipo">Café e lanches · Shopping Premier</p>
+        <p class="desc">Café coado, bolo do dia e prato feito. A abertura é um vídeo que acompanha a rolagem da página, e as encomendas vão direto para o WhatsApp do quiosque.</p>
+        <ul class="tags"><li>Vídeo na rolagem</li><li>Cardápio</li><li>Encomendas</li></ul>
+        <a class="ver" href="https://quiosque-da-eli.vercel.app/" target="_blank" rel="noopener">Ver site <small>quiosque-da-eli.vercel.app</small> ↗</a>
+      </div>
+    </article>
+
+    <article class="projeto">
+      <a class="telas" href="https://guiados-pelo-espirito.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir a landing page do Guiados pelo Espírito">
+        <div class="navegador">
+          <div class="barra"><i></i><i></i><i></i><small>guiados-pelo-espirito.vercel.app</small></div>
+          <img src="img/guiados-pelo-espirito.webp" alt="Página inicial do Guiados pelo Espírito no computador" width="1440" height="900" loading="lazy">
+        </div>
+        <div class="celular iphone"><div class="tela" style="--fundo:#101010"><img src="img/guiados-pelo-espirito-celular.webp" alt="" width="720" height="1558" loading="lazy"></div></div>
+      </a>
+      <div class="texto">
+        <span class="numero">03</span>
+        <h3 class="display">Guiados pelo Espírito</h3>
+        <p class="tipo">Landing page de aplicativo</p>
+        <p class="desc">Apresentação de um app de fé: devocionais diários, Bíblia, plano de leitura e pedidos de oração, com as telas do aplicativo em destaque.</p>
+        <ul class="tags"><li>Landing page</li><li>Aplicativo</li><li>Visual editorial</li></ul>
+        <a class="ver" href="https://guiados-pelo-espirito.vercel.app/" target="_blank" rel="noopener">Ver site <small>guiados-pelo-espirito.vercel.app</small> ↗</a>
+      </div>
+    </article>
+
+    <article class="projeto">
+      <a class="telas" href="https://arthurtapxure.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir o site Arthur Tapxure, The Journey">
+        <div class="navegador">
+          <div class="barra"><i></i><i></i><i></i><small>arthurtapxure.vercel.app</small></div>
+          <img src="img/arthurtapxure.webp" alt="Página inicial do site de atleta de Arthur Tapxure no computador" width="1440" height="900" loading="lazy">
+        </div>
+        <div class="celular iphone"><div class="tela" style="--fundo:#0b0f14"><img src="img/arthurtapxure-celular.webp" alt="" width="720" height="1558" loading="lazy"></div></div>
+      </a>
+      <div class="texto">
+        <span class="numero">04</span>
+        <h3 class="display">AT · The Journey</h3>
+        <p class="tipo">Site pessoal para patrocinadores</p>
+        <p class="desc">Meu site como atleta de jiu-jitsu: trajetória, conquistas, temporada 2027 e um caminho direto para quem quer patrocinar.</p>
+        <ul class="tags"><li>Site pessoal</li><li>Patrocínio</li><li>Fotos e história</li></ul>
+        <a class="ver" href="https://arthurtapxure.vercel.app/" target="_blank" rel="noopener">Ver site <small>arthurtapxure.vercel.app</small> ↗</a>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<section class="contato" id="contato">
+  <div class="wrap">
+    <p class="rotulo surge" style="color:#a8a294">Contato</p>
+    <h2 class="display" style="margin-top:22px" data-palavras>Quer um site <em>assim?</em></h2>
+    <p class="intro surge" style="--d:300ms">Me conta sobre o seu negócio ou projeto. A conversa começa por e-mail ou pelo Instagram.</p>
+    <div class="canais">
+      <a class="canal surge" href="mailto:arthur.tapxure@toia.solutions?subject=Quero%20um%20site">
+        <span class="rotulo">E-mail</span>
+        <strong>arthur.tapxure@toia.solutions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></strong>
+      </a>
+      <a class="canal surge" style="--d:120ms" href="https://www.instagram.com/arthurtapxure/" target="_blank" rel="noopener">
+        <span class="rotulo">Instagram</span>
+        <strong>@arthurtapxure <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></strong>
+      </a>
+    </div>
+    <footer>
+      <span>© 2026 Arthur Tapxure</span>
+      <span>Paranavaí, PR</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+(() => {
+  const anima = document.documentElement.classList.contains('anima');
+  const topo = document.getElementById('topo');
+  const progresso = topo.querySelector('.progresso');
+
+  if (anima) {
+    // quebra os títulos em palavras para elas subirem uma a uma
+    document.querySelectorAll('[data-palavras]').forEach(el => {
+      const passar = no => [...no.childNodes].forEach(filho => {
+        if (filho.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          filho.textContent.split(/(\s+)/).forEach(parte => {
+            if (!parte) return;
+            if (/^\s+$/.test(parte)) { frag.append(' '); return; }
+            const mascara = document.createElement('span');
+            mascara.className = 'palavra';
+            const dentro = document.createElement('span');
+            dentro.textContent = parte;
+            mascara.append(dentro);
+            frag.append(mascara);
+          });
+          filho.replaceWith(frag);
+        } else if (filho.nodeType === 1) passar(filho);
+      });
+      passar(el);
+      el.querySelectorAll('.palavra > span').forEach((s, i) => s.style.transitionDelay = (i * 70) + 'ms');
+    });
+
+    // texto de cada projeto entra em sequência
+    document.querySelectorAll('.projeto .texto > *').forEach(el => {
+      el.classList.add('surge');
+      el.style.setProperty('--d', ([...el.parentElement.children].indexOf(el) * 90 + 150) + 'ms');
+    });
+
+    const alvos = document.querySelectorAll('.surge, .telas, [data-palavras]');
+    const obs = new IntersectionObserver(entradas => entradas.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); }
+    }), {threshold: .15, rootMargin: '0px 0px -40px 0px'});
+    alvos.forEach(el => obs.observe(el));
+  }
+
+  // efeitos que acompanham a rolagem
+  const leque = document.querySelector('.leque');
+  const celulares = [...document.querySelectorAll('.telas .celular')];
+  let pedido = false;
+
+  function quadro() {
+    pedido = false;
+    const y = scrollY, vh = innerHeight;
+    topo.classList.toggle('rolou', y > 10);
+    const total = document.documentElement.scrollHeight - vh;
+    progresso.style.transform = `scaleX(${total > 0 ? Math.min(y / total, 1) : 0})`;
+    if (!anima) return;
+
+    leque.style.setProperty('--abre', Math.min(y / 600, 1).toFixed(3));
+
+    celulares.forEach(c => {
+      const r = c.parentElement.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      const desvio = (r.top + r.height / 2 - vh / 2) / vh; // -1 (acima) a 1 (abaixo)
+      c.style.translate = `0 ${(desvio * 70).toFixed(1)}px`;
+    });
+  }
+  if (anima && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const imas = [...document.querySelectorAll('.botao')].map(b => {
+      const texto = document.createElement('span');
+      texto.className = 'mag';
+      while (b.firstChild) texto.append(b.firstChild);
+      b.append(texto);
+      return {b, texto};
+    });
+    const soltar = i => {
+      if (!i.b.classList.contains('atraido')) return;
+      i.b.classList.remove('atraido');
+      i.b.style.translate = i.texto.style.translate = '';
+    };
+    addEventListener('pointermove', e => imas.forEach(i => {
+      const r = i.b.getBoundingClientRect();
+      // centro sem o deslocamento do momento (inclusive no meio da transição), para o botão não "fugir" do cursor
+      const [tx = 0, ty = 0] = (getComputedStyle(i.b).translate.match(/-?[\d.]+/g) || []).map(Number);
+      const dx = e.clientX - (r.left + r.width / 2 - tx);
+      const dy = e.clientY - (r.top + r.height / 2 - ty);
+      const alcance = 60; // px além da borda do botão
+      if (Math.abs(dx) < r.width / 2 + alcance && Math.abs(dy) < r.height / 2 + alcance) {
+        i.b.classList.add('atraido');
+        i.b.style.translate = `${(dx * .3).toFixed(1)}px ${(dy * .4).toFixed(1)}px`;
+        i.texto.style.translate = `${(dx * .12).toFixed(1)}px ${(dy * .16).toFixed(1)}px`;
+      } else soltar(i);
+    }), {passive: true});
+    document.documentElement.addEventListener('pointerleave', () => imas.forEach(soltar));
+    addEventListener('scroll', () => imas.forEach(soltar), {passive: true});
+  }
+
+  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } };
+  addEventListener('scroll', pedir, {passive: true});
+  addEventListener('resize', pedir);
+  quadro();
+})();
+</script>
+</body>
+</html>
