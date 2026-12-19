@@ -140,6 +140,8 @@
   .campo.cheio,.painel fieldset,.painel .envio{grid-column:1 / -1}
   .campo label,.painel legend{font-size:14px;font-weight:600;color:#d9d4c8}
   .campo label small,.painel legend small{font-weight:400;color:#8c8678}
+  .campo label small.obrig{color:#8fa8ff}
+  .campo input:user-invalid{border-color:#ff9b8a}
   .campo input,.campo textarea{width:100%;font:inherit;font-size:16px;color:var(--papel);background:var(--tinta);border:1.5px solid #34322c;border-radius:14px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
   .campo textarea{min-height:130px;resize:vertical;line-height:1.5}
   .campo input::placeholder,.campo textarea::placeholder{color:#6f6a5f}
@@ -408,8 +410,8 @@
           <textarea id="f-mensagem" name="Mensagem" required placeholder="O que o negócio faz, o que o site precisa ter, se já tem logo e fotos, para quando precisa…"></textarea>
         </div>
         <div class="campo">
-          <label for="f-email">Seu e-mail</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com">
+          <label for="f-email">Seu e-mail <small class="obrig">(obrigatório)</small></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true" pattern="[^@\s]+@[^@\s]+\.[^@\s]{2,}" title="Digite um e-mail completo, como voce@email.com" placeholder="voce@email.com">
         </div>
         <div class="campo">
           <label for="f-whats">WhatsApp <small>(opcional)</small></label>
@@ -549,8 +551,24 @@
   const painel = document.getElementById('painel');
   const status = form.querySelector('.status');
   const enviar = form.querySelector('button[type=submit]');
+  // e-mail obrigatório e completo: é por ele que a resposta volta
+  const email = form.querySelector('#f-email');
+  const conferirEmail = () => {
+    email.value = email.value.trim();
+    email.setCustomValidity(
+      !email.value ? 'Informe o seu e-mail para eu poder te responder.' :
+      !email.checkValidity() && !email.validity.customError ? 'Digite um e-mail completo, como voce@email.com.' : '');
+  };
+  email.addEventListener('input', () => email.setCustomValidity(''));
+  form.querySelector('button[type=submit]').addEventListener('click', () => {
+    email.setCustomValidity('');
+    conferirEmail();
+  });
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    email.setCustomValidity('');
+    conferirEmail();
+    if (!email.checkValidity()) { email.reportValidity(); return; }
     status.className = 'status';
     status.textContent = 'Enviando…';
     enviar.disabled = true;
