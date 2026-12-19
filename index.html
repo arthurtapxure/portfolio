@@ -129,6 +129,43 @@
   .canal strong{font-size:clamp(19px,1.8vw,24px);font-weight:600;display:flex;justify-content:space-between;align-items:end;gap:12px;word-break:break-word}
   .canal svg{width:22px;height:22px;flex:none;transition:transform .25s}
   .canal:hover svg{transform:translate(3px,-3px)}
+  /* painel de contato: o formulário envia para o e-mail pelo FormSubmit */
+  .contato-grade{display:grid;grid-template-columns:1.65fr 1fr;gap:14px;align-items:start}
+  .contato-grade .canais{grid-template-columns:1fr}
+  .painel{padding:clamp(24px,3.4vw,40px);border-radius:24px;background:#1f1e1a}
+  .painel h3{font:600 clamp(22px,2vw,26px)/1.25 Inter,sans-serif;margin-bottom:6px}
+  .painel > p,.painel form > p.nota{color:#a8a294;font-size:15px}
+  .painel form{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;margin-top:30px}
+  .campo{display:flex;flex-direction:column;gap:9px;min-width:0}
+  .campo.cheio,.painel fieldset,.painel .envio{grid-column:1 / -1}
+  .campo label,.painel legend{font-size:14px;font-weight:600;color:#d9d4c8}
+  .campo label small,.painel legend small{font-weight:400;color:#8c8678}
+  .campo input,.campo textarea{width:100%;font:inherit;font-size:16px;color:var(--papel);background:var(--tinta);border:1.5px solid #34322c;border-radius:14px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
+  .campo textarea{min-height:130px;resize:vertical;line-height:1.5}
+  .campo input::placeholder,.campo textarea::placeholder{color:#6f6a5f}
+  .campo input:focus,.campo textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(42,91,255,.25)}
+  .painel fieldset{border:0}
+  .painel legend{margin-bottom:12px}
+  .opcoes{display:flex;flex-wrap:wrap;gap:8px}
+  .opcoes label{position:relative;cursor:pointer}
+  .opcoes input{position:absolute;opacity:0;inset:0;cursor:pointer}
+  .opcoes span{display:block;padding:10px 16px;border-radius:999px;font-size:15px;font-weight:500;color:#d9d4c8;box-shadow:inset 0 0 0 1.5px #3a3832;transition:background .2s,color .2s,box-shadow .2s}
+  .opcoes label:hover span{box-shadow:inset 0 0 0 1.5px #6f6a5f}
+  .opcoes input:checked + span{background:var(--azul);color:#fff;box-shadow:inset 0 0 0 1.5px var(--azul)}
+  .opcoes input:focus-visible + span{outline:2px solid #fff;outline-offset:3px}
+  .painel .envio{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:6px}
+  button.botao{border:0;font-family:inherit;cursor:pointer}
+  button.botao:disabled{opacity:.6;cursor:wait}
+  .painel .status{font-size:15px;color:#a8a294}
+  .painel .status.erro{color:#ff9b8a}
+  .painel .status a{color:#fff}
+  .escondido{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+  .enviado{display:none;padding:28px 0 6px}
+  .enviado strong{display:block;font:850 clamp(34px,4vw,52px)/.95 Archivo,sans-serif;font-stretch:72%;text-transform:uppercase;color:var(--papel);margin-bottom:14px}
+  .enviado strong em{font-style:normal;color:var(--azul)}
+  .enviado p{color:#b9b3a6;max-width:40ch}
+  .painel.ok form,.painel.ok > h3,.painel.ok > p{display:none}
+  .painel.ok .enviado{display:block}
   footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:100px;padding-top:28px;border-top:1px solid #2e2c27;font-size:14px;color:#8c8678}
 
   /* ---------- animações de rolagem (só com .anima) ---------- */
@@ -186,6 +223,8 @@
     .projeto:nth-of-type(even) .telas{order:0}
     .cabeca{flex-direction:column;align-items:start;margin-bottom:32px}
     .canais{grid-template-columns:1fr}
+    .contato-grade{grid-template-columns:1fr}
+    .contato-grade .canais{grid-template-columns:repeat(2,1fr)}
   }
   /* no toque, o desfoque atrás do topo é recalculado a cada quadro da rolagem e trava o celular: usa fundo opaco */
   @media (hover:none),(max-width:640px){
@@ -203,6 +242,9 @@
     .trabalhos{padding-top:80px}
     .contato{padding-top:80px}
     .canal{gap:28px}
+    .painel form{grid-template-columns:1fr}
+    .contato-grade .canais{grid-template-columns:1fr}
+    .painel .envio .botao{flex:1 1 100%;justify-content:center}
   }
 </style>
 </head>
@@ -332,7 +374,57 @@
   <div class="wrap">
     <p class="rotulo surge" style="color:#a8a294">Contato</p>
     <h2 class="display" style="margin-top:22px" data-palavras>Quer um site <em>assim?</em></h2>
-    <p class="intro surge" style="--d:300ms">Me conta sobre o seu negócio ou projeto. A conversa começa por e-mail ou pelo Instagram.</p>
+    <p class="intro surge" style="--d:300ms">Me conta sobre o seu negócio ou projeto. Preencha o painel abaixo e a mensagem chega direto no meu e-mail.</p>
+    <div class="contato-grade">
+    <div class="painel surge" id="painel">
+      <h3>Vamos começar o seu site</h3>
+      <p>Leva menos de dois minutos. Eu respondo no e-mail que você deixar.</p>
+      <form id="form-contato" action="https://formsubmit.co/arthur.tapxure@toia.solutions" method="POST">
+        <input type="hidden" name="_subject" value="Novo pedido de site pelo portfólio">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://arthurtapxure.github.io/portfolio/#contato">
+        <label class="escondido" aria-hidden="true">Não preencha<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+        <div class="campo">
+          <label for="f-nome">Seu nome</label>
+          <input id="f-nome" name="Nome" type="text" autocomplete="name" required placeholder="Como posso te chamar?">
+        </div>
+        <div class="campo">
+          <label for="f-empresa">Nome da empresa ou projeto <small>(opcional)</small></label>
+          <input id="f-empresa" name="Empresa" type="text" autocomplete="organization" placeholder="Ex.: Padaria Bom Dia">
+        </div>
+        <fieldset>
+          <legend>O que você deseja criar?</legend>
+          <div class="opcoes">
+            <label><input type="radio" name="O que deseja criar" value="Landing page" required><span>Landing page</span></label>
+            <label><input type="radio" name="O que deseja criar" value="Site institucional"><span>Site institucional</span></label>
+            <label><input type="radio" name="O que deseja criar" value="Cardápio ou catálogo"><span>Cardápio ou catálogo</span></label>
+            <label><input type="radio" name="O que deseja criar" value="Site pessoal"><span>Site pessoal</span></label>
+            <label><input type="radio" name="O que deseja criar" value="Ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+        </fieldset>
+        <div class="campo cheio">
+          <label for="f-mensagem">Conte um pouco sobre a ideia</label>
+          <textarea id="f-mensagem" name="Mensagem" required placeholder="O que o negócio faz, o que o site precisa ter, se já tem logo e fotos, para quando precisa…"></textarea>
+        </div>
+        <div class="campo">
+          <label for="f-email">Seu e-mail</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com">
+        </div>
+        <div class="campo">
+          <label for="f-whats">WhatsApp <small>(opcional)</small></label>
+          <input id="f-whats" name="WhatsApp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(44) 90000-0000">
+        </div>
+        <div class="envio">
+          <button class="botao destaque" type="submit">Enviar mensagem <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="enviado" tabindex="-1">
+        <strong>Mensagem <em>enviada!</em></strong>
+        <p>Recebi o seu pedido. Vou ler com calma e te respondo no e-mail que você deixou.</p>
+      </div>
+    </div>
     <div class="canais">
       <a class="canal surge" href="mailto:arthur.tapxure@toia.solutions?subject=Quero%20um%20site">
         <span class="rotulo">E-mail</span>
@@ -342,6 +434,7 @@
         <span class="rotulo">Instagram</span>
         <strong>@arthurtapxure <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></strong>
       </a>
+    </div>
     </div>
     <footer>
       <span>© 2026 Arthur Tapxure</span>
@@ -450,6 +543,33 @@
     document.documentElement.addEventListener('pointerleave', () => imas.forEach(soltar));
     addEventListener('scroll', () => imas.forEach(soltar), {passive: true});
   }
+
+  // formulário de contato: envia sem sair da página; sem JS, o envio normal também funciona
+  const form = document.getElementById('form-contato');
+  const painel = document.getElementById('painel');
+  const status = form.querySelector('.status');
+  const enviar = form.querySelector('button[type=submit]');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    status.className = 'status';
+    status.textContent = 'Enviando…';
+    enviar.disabled = true;
+    try {
+      const resp = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST', headers: {Accept: 'application/json'}, body: new FormData(form)
+      });
+      const dados = await resp.json().catch(() => ({}));
+      if (!resp.ok || String(dados.success) !== 'true') throw new Error(dados.message || 'falha');
+      painel.classList.add('ok');
+      painel.querySelector('.enviado').focus();
+      form.reset();
+    } catch {
+      status.className = 'status erro';
+      status.innerHTML = 'Não consegui enviar agora. Tente de novo ou escreva para <a href="mailto:arthur.tapxure@toia.solutions?subject=Quero%20um%20site">arthur.tapxure@toia.solutions</a>.';
+    } finally {
+      enviar.disabled = false;
+    }
+  });
 
   const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } };
   addEventListener('scroll', pedir, {passive: true});
